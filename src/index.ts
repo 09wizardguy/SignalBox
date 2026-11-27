@@ -209,6 +209,13 @@ client.on(Events.ThreadCreate, async (channel) => {
                 await message.delete();
             } else if (
                 channel.parent &&
+                channel.parent.parentId === process.env.MC_MOD_CATEGORY_ID
+            ) {
+                await message.edit(`<@&${McModRoleId}>`);
+                await timeout(2000);
+                await message.delete();
+            } else if (
+                channel.parent &&
                 channel.parent.id === process.env.MC_SUGGESTIONS_CHANNEL_ID
             ) {
                 await message.edit(`<@&${McModRoleId}><@&${SupportRoleId}>`);

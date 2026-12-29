@@ -47,7 +47,7 @@ const remindmeCommand: Command = {
                     await textChannel.send(
                         `⏰ Reminder for <@${
                             interaction.user.id
-                        }>: ${message} set <t:${Math.floor(createdAt / 1000)}:R>`
+                        }> set <t:${Math.floor(createdAt / 1000)}:R>: ${message}`
                     );
                 }
             );
